@@ -13,6 +13,17 @@ After installing the API dependencies, run `npx tsx prisma/seed.ts` from `api` t
 
 The catalog migration refuses to proceed if users already exist, because a required password cannot be safely invented for existing accounts. Securely backfill credentials or reset those accounts before applying the migration.
 
+## Patron catalog
+
+The React/Vite client is in `client`. Start the Nest API from `api` (`npm run start:dev`), then start the client from `client`:
+
+```sh
+npm install
+npm run dev
+```
+
+The client uses `VITE_API_URL` from `client/.env` to reach the API (default: `http://localhost:3000`). Its catalog supports genre filtering, debounced title/author search, title/author sorting, pagination, and individual book detail pages.
+
 ## Schema Decisions
 
 `Book` references `Genre` through a `genreId` foreign key instead of embedding genre details in each book. A genre is shared data, so storing its name once avoids duplicate values and inconsistent spellings across books. The relation also lets the database enforce that each book points to an existing genre, while making it straightforward to update a genre name or query all books in a genre. The `User.role` enum limits roles to `PATRON` or `LIBRARIAN`, and `User.password` must store a one-way password hash, never a plaintext password.
