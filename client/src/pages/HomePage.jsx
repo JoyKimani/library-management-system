@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { fetchApi } from "../api.js";
 import BookGrid from "../components/BookGrid.jsx";
+import Navbar from "../components/Navbar.jsx";
 import SearchBar from "../components/SearchBar.jsx";
 
 export default function HomePage() {
@@ -36,16 +37,7 @@ export default function HomePage() {
 
   return (
     <div className="site-shell">
-      <header className="site-header">
-        <Link className="wordmark" to="/" aria-label="Between the Covers home">
-          <span className="wordmark-icon" aria-hidden="true">B<span>·</span>C</span>
-          <span>between<br />the covers</span>
-        </Link>
-        <nav className="header-nav" aria-label="Main navigation">
-          <a className="nav-active" href="#collection">Browse books</a>
-          <span className="header-note"><span className="open-dot" /> Your neighborhood library</span>
-        </nav>
-      </header>
+      <Navbar />
 
       <main>
         <section className="hero">

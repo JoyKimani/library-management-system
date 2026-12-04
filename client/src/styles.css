@@ -33,6 +33,12 @@ button { color: inherit; }
 .header-nav > a.nav-active { border-color: var(--green); }
 .header-note { color: var(--muted); display: flex; align-items: center; gap: 9px; }
 .open-dot, .availability-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: #76a17b; }
+.app-nav { gap: clamp(12px, 2.2vw, 30px); }
+.app-nav > a { white-space: nowrap; }
+.reading-list-count { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.count-badge { min-width: 20px; height: 20px; display: inline-grid; place-items: center; padding: 0 5px; border-radius: 50%; background: #e8e8de; color: var(--green); font-size: 10px; font-weight: 700; }
+.nav-button { padding: 7px 0; border: 0; border-bottom: 1px solid transparent; background: transparent; font-size: 12px; cursor: pointer; }
+.nav-button:hover { border-color: var(--green); }
 
 .hero { position: relative; min-height: 526px; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border-bottom: 1px solid var(--line); }
 .hero-content { position: relative; z-index: 1; align-self: center; padding: 48px 0 63px 5.5%; }
@@ -139,6 +145,27 @@ button { color: inherit; }
 .detail-copy { padding: 20px 0; }
 .detail-copy h1 { max-width: 600px; margin-top: 17px; font-size: clamp(44px, 5.5vw, 68px); }
 .detail-author { margin: 12px 0 0; color: #777970; font-size: 13px; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.detail-actions .button { min-height: 40px; }
+.detail-back-button { margin-top: 14px; }
+.form-page { width: min(100% - 32px, 500px); min-height: calc(100vh - 95px); margin: 0 auto; padding: 76px 0 90px; }
+.form-page h1 { margin: 16px 0 0; font-family: var(--serif); font-size: clamp(42px, 7vw, 62px); font-weight: 400; line-height: 1.03; letter-spacing: -.8px; }
+.form-page h1 em { color: #718273; font-weight: 400; }
+.form-intro { margin: 18px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.account-form { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+.account-form label { margin-top: 5px; color: #52564e; font-size: 11px; font-weight: 600; }
+.account-form input, .account-form select { width: 100%; min-height: 45px; padding: 0 12px; border: 1px solid var(--line); border-radius: 0; background: #faf9f5; color: var(--ink); font-size: 12px; }
+.account-form input:focus, .account-form select:focus { outline: 2px solid #9aaa9b; outline-offset: 1px; }
+.account-form .button { min-height: 44px; margin-top: 8px; }
+.account-form .button:disabled { cursor: wait; opacity: .7; }
+.form-error, .form-success { margin: 5px 0; font-size: 12px; line-height: 1.5; }
+.form-error { color: #9c3d32; }
+.form-success { color: #3e6e47; }
+.form-switch { margin-top: 20px; color: var(--muted); font-size: 12px; }
+.form-switch a, .form-secondary-link { color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.form-secondary-link { align-self: center; margin-top: 8px; font-size: 11px; }
+.time-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.time-fields > div { display: flex; flex-direction: column; gap: 10px; }
 .detail-divider { width: 100%; height: 1px; margin: 29px 0 22px; background: var(--line); }
 .detail-label { display: block; color: #81847a; font-size: 8px; font-weight: 700; letter-spacing: 1.2px; }
 .detail-description { max-width: 500px; margin: 11px 0 25px; color: #5f625a; font-family: var(--serif); font-size: 17px; line-height: 1.65; }
@@ -180,6 +207,11 @@ button { color: inherit; }
   .site-shell { width: calc(100% - 36px); }
   .site-header { height: 74px; }
   .header-nav { gap: 0; }
+  .app-nav { gap: 11px; font-size: 10px; }
+  .app-nav > a:first-child { display: none; }
+  .reading-list-count { font-size: 0; }
+  .count-badge { font-size: 9px; }
+  .nav-button { font-size: 10px; }
   .header-note { display: none; }
   .hero { display: flex; min-height: 0; flex-direction: column; padding-bottom: 43px; }
   .hero-content { padding: 55px 3% 30px; }
@@ -227,6 +259,7 @@ button { color: inherit; }
 
 @media (max-width: 390px) {
   .site-shell { width: calc(100% - 28px); }
+  .app-nav { gap: 8px; }
   .hero-art { min-height: 270px; }
   .hero-book { width: 82px; height: 180px; }
   .book-back { height: 165px; left: 14%; }

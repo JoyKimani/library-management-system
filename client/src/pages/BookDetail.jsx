@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { fetchApi } from "../api.js";
+import { useReadingList } from "../context/ReadingListContext.jsx";
+import Navbar from "../components/Navbar.jsx";
 
 const coverTones = ["clay", "sage", "blue", "ochre", "rose"];
 
 export default function BookDetail() {
   const { id } = useParams();
+  const { readingList, addBook, removeBook } = useReadingList();
   const [book, setBook] = useState(null);
   const [status, setStatus] = useState("loading");
   const [error, setError] = useState("");
@@ -31,16 +34,11 @@ export default function BookDetail() {
   }, [id]);
 
   const tone = coverTones[(Number(id) || 0) % coverTones.length];
+  const isInReadingList = book && readingList.some((item) => String(item.id) === String(book.id));
 
   return (
     <div className="site-shell detail-shell">
-      <header className="site-header">
-        <Link className="wordmark" to="/" aria-label="Between the Covers home">
-          <span className="wordmark-icon" aria-hidden="true">B<span>·</span>C</span>
-          <span>between<br />the covers</span>
-        </Link>
-        <Link className="back-link" to="/">← <span>Back to the collection</span></Link>
-      </header>
+      <Navbar backTo="/" />
 
       <main className="detail-main">
         <div className="detail-breadcrumb"><Link to="/">The collection</Link><span>/</span><span>{status === "success" ? book.title : "Book details"}</span></div>
@@ -94,6 +92,18 @@ export default function BookDetail() {
               <div className="detail-availability">
                 <span className={`availability-dot ${book.availableCopies > 0 ? "" : "dot-unavailable"}`} />
                 {book.availableCopies > 0 ? "Ready when you are" : "This one is currently checked out"}
+              </div>
+              <div className="detail-actions">
+                <button
+                  className="button button-outline"
+                  type="button"
+                  onClick={() => isInReadingList ? removeBook(book.id) : addBook(book)}
+                >
+                  {isInReadingList ? "Remove from reading list" : "Add to reading list"}
+                </button>
+                <Link className="button button-dark" to={`/books/${book.id}/borrow`}>
+                  Request to borrow
+                </Link>
               </div>
               <Link className="button button-dark detail-back-button" to="/">← Explore more books</Link>
             </div>
