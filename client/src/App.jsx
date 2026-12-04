@@ -16,6 +16,9 @@ export default function App() {
         <Route path="/books/:id" element={<BookDetail />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route path="/borrow-requests/new" element={
+          <ProtectedRoute><BorrowRequestPage /></ProtectedRoute>
+        } />
         <Route path="/spaces/book" element={
           <ProtectedRoute><SpaceBookingPage /></ProtectedRoute>
         } />

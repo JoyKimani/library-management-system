@@ -13,6 +13,10 @@ After installing the API dependencies, run `npx tsx prisma/seed.ts` from `api` t
 
 The catalog migration refuses to proceed if users already exist, because a required password cannot be safely invented for existing accounts. Securely backfill credentials or reset those accounts before applying the migration.
 
+## Borrowing and space bookings
+
+Run `npx prisma migrate dev` from `api` after configuring PostgreSQL to apply the transactional-core migration. Patrons can submit `POST /borrow-requests` with a `bookId` or a `bookIds` array and `POST /bookings` with `spaceId`, `date` (`YYYY-MM-DD`), `startTime`, and `endTime` (`HH:mm`). Librarians can list requests with `GET /borrow-requests`, update request status with `PATCH /borrow-requests/:id`, and view bookings with `GET /bookings`. Request updates manage inventory transactionally; returned items receive a fine of 1 currency unit per late day.
+
 ## Patron catalog
 
 The React/Vite client is in `client`. Start the Nest API from `api` (`npm run start:dev`), then start the client from `client`:

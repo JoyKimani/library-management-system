@@ -37,7 +37,7 @@ export default function SpaceBookingPage() {
 
     setIsSubmitting(true);
     try {
-      await fetchApi("/spaces/bookings", {
+      await fetchApi("/bookings", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -36,9 +36,9 @@ export default function Navbar({ backTo }) {
           <Link to="/#collection">Browse books</Link>
         )}
         <Link to="/spaces/book">Book a space</Link>
-        <span className="reading-list-count" aria-live="polite">
+        <Link className="reading-list-count" to="/borrow-requests/new" aria-label={`Submit reading list with ${readingList.length} books`}>
           Reading list <span className="count-badge">{readingList.length}</span>
-        </span>
+        </Link>
         {isAuthenticated ? (
           <button className="nav-button" type="button" onClick={handleLogout}>Log out</button>
         ) : (
